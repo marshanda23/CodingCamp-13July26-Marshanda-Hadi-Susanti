@@ -1,0 +1,286 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #7b6fe0 0%, #6a5acd 40%, #5b3fa0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 15px;
+}
+
+.dashboard {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px 30px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.greeting-card {
+  text-align: center;
+  padding: 30px;
+}
+
+.time {
+  font-size: 42px;
+  font-weight: 600;
+  color: #6a5acd;
+  letter-spacing: 1px;
+}
+
+.date {
+  font-size: 16px;
+  color: #555;
+  margin-top: 6px;
+}
+
+.greeting {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a1a;
+  margin-top: 10px;
+}
+
+
+.row {
+  display: flex;
+  gap: 20px;
+}
+
+.timer-card {
+  flex: 1;
+  text-align: center;
+}
+
+.timer-card h2 {
+  text-align: center;
+}
+
+.timer-display {
+  font-size: 56px;
+  font-weight: 700;
+  color: #6a5acd;
+  margin: 10px 0 20px;
+}
+
+.timer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tasks-card {
+  flex: 1.3;
+}
+
+/* Buttons */
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: #6a5acd;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #5b4bc4;
+}
+
+.btn-secondary {
+  background: #e9e9f2;
+  color: #444;
+}
+
+.btn-secondary:hover {
+  background: #dcdcea;
+}
+
+.btn-danger {
+  background: #e85c5c;
+  color: #fff;
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.btn-danger:hover {
+  background: #d94747;
+}
+
+/* Task input row */
+.task-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.task-input-row input {
+  flex: 1;
+}
+
+/* Inputs */
+input[type="text"] {
+  padding: 10px 14px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  background: #fafafa;
+}
+
+input[type="text"]:focus {
+  border-color: #6a5acd;
+  background: #fff;
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #6a5acd;
+  cursor: pointer;
+}
+
+.task-item .task-text {
+  flex: 1;
+  font-size: 15px;
+  color: #333;
+}
+
+.task-item.done .task-text {
+  text-decoration: line-through;
+  color: #aaa;
+}
+
+.task-item .task-text[contenteditable="true"] {
+  outline: 1px dashed #6a5acd;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* Quick Links */
+.link-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.link-input-row input:first-child {
+  flex: 0.8;
+}
+
+.link-input-row input:nth-child(2) {
+  flex: 1.4;
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.link-chip {
+  position: relative;
+  background: #6a5acd;
+  color: #fff;
+  padding: 12px 30px 12px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: background 0.2s ease;
+}
+
+.link-chip:hover {
+  background: #5b4bc4;
+}
+
+.link-chip .remove-link {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #333;
+  color: #fff;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  cursor: pointer;
+  border: 2px solid #fff;
+}
+
+.link-chip .remove-link:hover {
+  background: #e85c5c;
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .time {
+    font-size: 32px;
+  }
+
+  .timer-display {
+    font-size: 42px;
+  }
+}
